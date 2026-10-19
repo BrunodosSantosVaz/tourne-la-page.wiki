@@ -13,4 +13,4 @@ A interface de leitura e a biblioteca foram aprovadas pelo dono em testes locais
 
 [Quadro público](https://github.com/users/BrunodosSantosVaz/projects/34) · [Discussions](https://github.com/BrunodosSantosVaz/tourne-la-page/discussions) · [Issues](https://github.com/BrunodosSantosVaz/tourne-la-page/issues)
 
-[Notas da versão0.1.0](Changelog) · [Verificação local Linux](Validacao-local-Linux)
+[Notas da versão 0.1.0](Changelog) · [Verificação local Linux](Validacao-local-Linux)

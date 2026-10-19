@@ -11,4 +11,4 @@ Todas as mudanças relevantes deste sistema, no formato
 
 - Distribuir Tourne la page 0.1.0 (#43)
 
-Notas preparadas para a primeira candidata. A publicação e os seis builds nativos ainda dependem das verificações de entrega. Os PRs45–52,54–59 e61–63 consolidam os17 registros documentais anteriores, sem TDD retroativo. Correções de segurança/dados das issues5 e6 integram o PR43 e aguardam comprovação na CI do produto.
+Notas preparadas para a primeira candidata. A publicação e os seis builds nativos ainda dependem das verificações de entrega. Os PRs #45–#52, #54–#59 e #61–#63 consolidam os 17 registros documentais anteriores, sem TDD retroativo. Correções de segurança/dados das issues #5 e #6 integram o PR #43 e aguardam comprovação na CI do produto.
