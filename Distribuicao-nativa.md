@@ -35,3 +35,9 @@ O comportamento descrito é o escopo implementado da versão 0.x. As limitaçõe
 - `scripts/test_package.py:test_linux_bundle_contains_launcher_binary_licenses_and_verified_manifest`
 - `scripts/test_package.py:test_windows_and_mac_bundles_have_platform_layouts`
 - `scripts/test_package.py:test_invalid_platform_or_version_never_creates_an_archive`
+
+## Preparo do macOS na CI e execução do smoke
+
+O wrapper do Big Bang exige GNU Bash e sha256sum. Antes do passo de compilação macOS, scripts/ci.py instala as fórmulas estáveis bash/coreutils por Homebrew, verifica as versões efetivas e acrescenta os diretórios bin e libexec/gnubin ao GITHUB_PATH. O runner aplica esses caminhos antes de escolher o Bash do próximo passo. Não usamos versões HEAD nem modificamos os arquivos gerados. São ferramentas de compilação, sem dependência delas no aplicativo distribuído; a execução local fora da CI não instala esses pacotes.
+
+O smoke resolve o caminho absoluto do launcher extraído antes de criar o processo. Isso evita a diferença de resolução do executável relativo no Windows com shell=False. O diretório de trabalho e o ambiente continuam isolados; banco SQLite e versão reportados precisam coincidir com o esperado. Os novos cenários cobrem tanto o caminho absoluto quanto a recusa de relatório inválido. A comprovação dos seis sistemas continua dependendo dos logs dos runners reais.
