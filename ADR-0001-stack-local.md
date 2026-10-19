@@ -1,0 +1,8 @@
+# ADR-0001: stack da prova local do leitor
+
+- **Status:** adotada para a prova local autorizada em 18/10/2026.
+- **Contexto:** precisamos testar um leitor desktop nativo rapidamente, sem depender da Fundação/CI e sem tocar em EPUBs originais.
+- **Decisão:** usar Rust estável 1.99.1 (edição 2024), workspace Cargo incremental e Iced 0.14.0, apenas com WGPU e os backends da plataforma para evitar compilar o renderer alternativo. Abrir EPUBs com `zip` 9.0.5, `roxmltree` 0.21.1 e `scraper` 0.27.0; detectar fontes do sistema com `fontdb` 0.24.0; seletor nativo `rfd` 0.17.2. Versões diretas estão exatas nos manifests e o grafo completo em `Cargo.lock`. Essas APIs foram compiladas nesta prova. Não usar o crate `epub` por licença GPL incompatível com o plano MIT. Fontes empacotadas têm licença OFL e origem registrada em `assets/fonts/SOURCE.md`.
+- **Local:** `local.py` chama Cargo no checkout, usa `target/` incremental e força `TOURNEPAGE_ENV=local` com dados sob `.local/tournepage/`. Nada aqui compila release, assina ou publica. Homologação e produção continuam como ambientes separados.
+- **Limites:** esta decisão valida uma fatia funcional; não comprova o contrato da especificação, compatibilidade multiplataforma, acessibilidade, performance, integridade completa do parser nem licenças transitivas da futura versão distribuída. A auditoria/registro completo de tecnologia deve ser absorvido pela Fundação antes da integração.
+- **Revisão de versões:** versão estável verificada em 18/10/2026. Rust 1.99.1 é a publicação estável mais recente da equipe Rust nessa data: [anúncio oficial](https://blog.rust-lang.org/2026/10/15/Rust-1.99.1/). Dependências de runtime permanecem fixadas; conferir versões estáveis e APIs novamente ao atualizar.

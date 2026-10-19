@@ -1,0 +1,15 @@
+# Histórico e decisões
+
+18–19/10/2026: preparação a partir do Big Bang e identidade fornecida; implementação e várias rodadas locais com o dono. O nome mudou de Tournepage para Tourne la page. O pedido de colunas foi retirado, assim como impressão. Fonte da interface é distinta da fonte de leitura. Destaque e comentário passaram a ser um único recurso.
+
+19/10/2026: o dono aprovou o aplicativo local e autorizou homologação/produção e pacotes Windows, macOS e Linux, com main/develop atualizados pelo mesmo ciclo e suíte de produção executada uma vez. Isso não declara automaticamente candidata publicada, testes finais passados ou aprovação da interface GitHub.
+
+## ADR-0003 — esteira compilada e modo Flash
+
+O contrato autonomous existente foi preparado para ambiente local. Ele não é ampliado para publicar. A Fundação de distribuição adota **Flash**, com revisão independente, CI e portão humano de produção preservados, para concentrar a validação e reaproveitar testes do SHA exato. Perfis npm/Docker/servidor do template são substituídos por compilados nativos Rust. Não há novo token de acesso nem expansão de escopo; o segredo existente foi normalizado para PROJECT_TOKEN por transferência criptografada à chave pública do repositório.
+
+## ADR-0004 — primeira distribuição portátil
+
+Serão pacotes portáteis, um por plataforma/arquitetura, com licenças e manifesto. Linux registra atalho opcional; macOS é bundle app com assinatura ad hoc. MSI/DEB/RPM/DMG e certificados comerciais permanecem no backlog. Cada pacote é executado em smoke headless nativo, mas isso não substitui teste gráfico manual em cada sistema.
+
+Issues retrospectivas registram o que foi implementado antes da integração. Elas não inventam sessões anteriores de TDD, homologação da candidata ou rastreabilidade inexistente naquela época.
