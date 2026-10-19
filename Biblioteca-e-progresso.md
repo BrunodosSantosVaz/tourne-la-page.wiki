@@ -10,11 +10,11 @@ O leitor filtra a biblioteca, abre detalhes pelo lápis, avalia por estrelas e f
 
 ## Pré-condições
 
-Utilizar a implementação da distribuição0.x e o ambiente correto, com arquivos EPUB próprios e dados preservados. Os requisitos associados são TL-R01, TL-R05, TL-R06.
+Utilizar a implementação da distribuição 0.x e o ambiente correto, com arquivos EPUB próprios e dados preservados. Os requisitos associados são TL-R01, TL-R05, TL-R06.
 
 ## Fluxo principal
 
-Exibir capas na largura disponível, aplicar busca e filtro, registrar avaliação e comentário, abrir o livro e atualizar o maior percentual atingido. Lendo ordena os iniciados abaixo de100% pelo acesso mais recente.
+Exibir capas na largura disponível, aplicar busca e filtro, registrar avaliação e comentário, abrir o livro e atualizar o maior percentual atingido. Lendo ordena os iniciados abaixo de 100% pelo acesso mais recente.
 
 ## Validações
 
@@ -30,7 +30,7 @@ O aplicativo opera nos arquivos da conta local e não exige acesso a servidor ou
 
 ## Resultados
 
-O comportamento descrito é o escopo implementado da versão0.x. As limitações permanecem em [[Limites-e-backlog]] e os hashes/rastreabilidade no manifesto do repositório.
+O comportamento descrito é o escopo implementado da versão 0.x. As limitações permanecem em [[Limites-e-backlog]] e os hashes/rastreabilidade no manifesto do repositório.
 
 - `app/src/reader/reading_history/tests.rs:reading_lists_every_started_unfinished_book_in_recent_order`
 - `app/src/reader/reading_history/tests.rs:closing_from_library_flushes_ratings_favorites_and_book_comments_without_a_reader`

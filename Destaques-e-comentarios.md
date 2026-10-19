@@ -10,7 +10,7 @@ O leitor arrasta o mouse, escolhe a cor do tema, digita o comentário opcional e
 
 ## Pré-condições
 
-Utilizar a implementação da distribuição0.x e o ambiente correto, com arquivos EPUB próprios e dados preservados. Os requisitos associados são TL-R04, TL-R06.
+Utilizar a implementação da distribuição 0.x e o ambiente correto, com arquivos EPUB próprios e dados preservados. Os requisitos associados são TL-R04, TL-R06.
 
 ## Fluxo principal
 
@@ -30,7 +30,7 @@ O aplicativo opera nos arquivos da conta local e não exige acesso a servidor ou
 
 ## Resultados
 
-O comportamento descrito é o escopo implementado da versão0.x. As limitações permanecem em [[Limites-e-backlog]] e os hashes/rastreabilidade no manifesto do repositório.
+O comportamento descrito é o escopo implementado da versão 0.x. As limitações permanecem em [[Limites-e-backlog]] e os hashes/rastreabilidade no manifesto do repositório.
 
 - `app/src/reader/diagnostics.rs:annotations_are_created_once_and_comments_are_optional`
 - `app/src/reader/reading_history/tests.rs:switching_books_immediately_preserves_the_previous_books_last_comment`

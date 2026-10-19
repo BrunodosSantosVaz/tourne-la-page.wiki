@@ -10,7 +10,7 @@ A esteira compila em seis runners nativos; o dono decide a promoção e aprova o
 
 ## Pré-condições
 
-Utilizar a implementação da distribuição0.x e o ambiente correto, com arquivos EPUB próprios e dados preservados. Os requisitos associados são TL-D01, TL-F01.
+Utilizar a implementação da distribuição 0.x e o ambiente correto, com arquivos EPUB próprios e dados preservados. Os requisitos associados são TL-D01, TL-F01.
 
 ## Fluxo principal
 
@@ -30,7 +30,7 @@ O aplicativo opera nos arquivos da conta local e não exige acesso a servidor ou
 
 ## Resultados
 
-O comportamento descrito é o escopo implementado da versão0.x. As limitações permanecem em [[Limites-e-backlog]] e os hashes/rastreabilidade no manifesto do repositório.
+O comportamento descrito é o escopo implementado da versão 0.x. As limitações permanecem em [[Limites-e-backlog]] e os hashes/rastreabilidade no manifesto do repositório.
 
 - `scripts/test_package.py:test_linux_bundle_contains_launcher_binary_licenses_and_verified_manifest`
 - `scripts/test_package.py:test_windows_and_mac_bundles_have_platform_layouts`

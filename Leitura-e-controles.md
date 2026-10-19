@@ -10,7 +10,7 @@ O leitor usa índice, Play, velocidade, fontes, tamanho, alinhamento, largura, e
 
 ## Pré-condições
 
-Utilizar a implementação da distribuição0.x e o ambiente correto, com arquivos EPUB próprios e dados preservados. Os requisitos associados são TL-R02, TL-R03, TL-R04.
+Utilizar a implementação da distribuição 0.x e o ambiente correto, com arquivos EPUB próprios e dados preservados. Os requisitos associados são TL-R02, TL-R03, TL-R04.
 
 ## Fluxo principal
 
@@ -30,7 +30,7 @@ O aplicativo opera nos arquivos da conta local e não exige acesso a servidor ou
 
 ## Resultados
 
-O comportamento descrito é o escopo implementado da versão0.x. As limitações permanecem em [[Limites-e-backlog]] e os hashes/rastreabilidade no manifesto do repositório.
+O comportamento descrito é o escopo implementado da versão 0.x. As limitações permanecem em [[Limites-e-backlog]] e os hashes/rastreabilidade no manifesto do repositório.
 
 - `app/src/reader/transitions.rs:opening_epub_from_the_library_preserves_a_valid_widget_tree`
 - `app/src/reader/diagnostics.rs:cpu_reader_review`

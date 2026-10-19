@@ -12,4 +12,4 @@ As barras de rolagem compartilham geometria adaptativa: alça maior no começo, 
 
 ## Social preview
 
-Imagem preparada em assets/brand/social-preview.png,1280×640, usando a marca vetorial existente. Upload em Settings→General→Social preview ainda pendente; não representa pacote ou aprovação de produto.
+Imagem preparada em assets/brand/social-preview.png, 1280×640, usando a marca vetorial existente. Upload em Settings→General→Social preview ainda pendente; não representa pacote ou aprovação de produto.

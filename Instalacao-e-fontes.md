@@ -10,7 +10,7 @@ O leitor instala ou extrai o pacote correspondente ao seu sistema; o desenvolved
 
 ## Pré-condições
 
-Utilizar a implementação da distribuição0.x e o ambiente correto, com arquivos EPUB próprios e dados preservados. Os requisitos associados são TL-D01, TL-R03.
+Utilizar a implementação da distribuição 0.x e o ambiente correto, com arquivos EPUB próprios e dados preservados. Os requisitos associados são TL-D01, TL-R03.
 
 ## Fluxo principal
 
@@ -30,7 +30,7 @@ O aplicativo opera nos arquivos da conta local e não exige acesso a servidor ou
 
 ## Resultados
 
-O comportamento descrito é o escopo implementado da versão0.x. As limitações permanecem em [[Limites-e-backlog]] e os hashes/rastreabilidade no manifesto do repositório.
+O comportamento descrito é o escopo implementado da versão 0.x. As limitações permanecem em [[Limites-e-backlog]] e os hashes/rastreabilidade no manifesto do repositório.
 
 - `app/src/runtime_tests.rs:installed_builds_use_platform_data_without_requiring_a_checkout`
 - `app/src/brand_tests.rs:bundled_icon_is_valid_and_the_same_id_is_used_for_linux_desktop_integration`

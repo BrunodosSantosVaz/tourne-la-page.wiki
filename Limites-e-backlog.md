@@ -11,3 +11,5 @@ A primeira versão distribui a implementação local aprovada, sem afirmar cumpr
 - Matriz de desempenho com centenas de livros, EPUBs reais adversariais e fuzzing contínuo. Diagnósticos sintéticos locais não comprovam todas essas condições.
 
 O dono retirou **colunas** e **impressão** do escopo atual; não são bugs de ausência. A antiga seção vazia Marcações da biblioteca também foi retirada, preservando destaques/comentários no leitor.
+
+Há também débito de manutenção COD-09: o módulo principal do leitor e algumas funções excedem os limites de tamanho. A CI atual confere rustfmt/Clippy, sem declarar conformidade integral a esses limites. A separação por responsabilidade ficou registrada como tarefa própria para preservar os fluxos locais aprovados durante a distribuição.

@@ -10,7 +10,7 @@ O usuário escolhe o arquivo; o parser trata ZIP/XML/HTML como entrada não conf
 
 ## Pré-condições
 
-Utilizar a implementação da distribuição0.x e o ambiente correto, com arquivos EPUB próprios e dados preservados. Os requisitos associados são TL-S01, TL-R01, TL-R02.
+Utilizar a implementação da distribuição 0.x e o ambiente correto, com arquivos EPUB próprios e dados preservados. Os requisitos associados são TL-S01, TL-R01, TL-R02.
 
 ## Fluxo principal
 
@@ -30,7 +30,7 @@ O aplicativo opera nos arquivos da conta local e não exige acesso a servidor ou
 
 ## Resultados
 
-O comportamento descrito é o escopo implementado da versão0.x. As limitações permanecem em [[Limites-e-backlog]] e os hashes/rastreabilidade no manifesto do repositório.
+O comportamento descrito é o escopo implementado da versão 0.x. As limitações permanecem em [[Limites-e-backlog]] e os hashes/rastreabilidade no manifesto do repositório.
 
 - `crates/epub-core/tests/parser.rs:repeated_chapters_cannot_amplify_the_total_text_budget`
 - `crates/epub-core/tests/parser.rs:rejects_excessive_spine_references_before_emitting_chapters`
