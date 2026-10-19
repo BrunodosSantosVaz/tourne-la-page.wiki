@@ -15,3 +15,5 @@ Serão pacotes portáteis, um por plataforma/arquitetura, com licenças e manife
 Issues retrospectivas registram o que foi implementado antes da integração. Elas não inventam sessões anteriores de TDD, homologação da candidata ou rastreabilidade inexistente naquela época.
 
 A inspeção Bandit da CI apontou a extração ZIP como limite inseguro. A extração agora valida todos os membros antes de gravar; regressão cobre travessia, caminho absoluto, unidade Windows e barra invertida. O job antigo foi cancelado antes dos testes do produto para validar o SHA corrigido.
+
+Os17 registros retrospectivos tiveram PRs próprios45–52,54–59 e61–63, posse atual, revisão independente e CI documental. Isso consolida a história, sem registrar execução passada dos cenários. O PR53 de atualização automática foi encerrado por alterar workflows gerados e falhar no verify; atualizações desses arquivos devem vir do framework. A revisão do produto e os pacotes continuam separados dessas aprovações documentais.

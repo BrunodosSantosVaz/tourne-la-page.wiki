@@ -22,3 +22,6 @@
 * [[Leitura-e-controles]]
 * [[Distribuicao-nativa]]
 * [[Checklist-producao]]
+
+* [Histórico de versões](Changelog)
+* [Verificação local Linux](Validacao-local-Linux)
