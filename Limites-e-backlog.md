@@ -13,3 +13,5 @@ A primeira versão distribui a implementação local aprovada, sem afirmar cumpr
 O dono retirou **colunas** e **impressão** do escopo atual; não são bugs de ausência. A antiga seção vazia Marcações da biblioteca também foi retirada, preservando destaques/comentários no leitor.
 
 Há também débito de manutenção COD-09: o módulo principal do leitor e algumas funções excedem os limites de tamanho. A CI atual confere rustfmt/Clippy, sem declarar conformidade integral a esses limites. A separação por responsabilidade ficou registrada como tarefa própria para preservar os fluxos locais aprovados durante a distribuição.
+
+A importação de temas ainda não limita o tamanho do arquivo JSON. A inicialização gráfica pode usar valores padrão em falhas de leitura do banco; o modo headless de verificação propaga erros de abertura. Ambas as melhorias foram registradas, sem alegação de que já estão implementadas.

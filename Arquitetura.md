@@ -1,6 +1,6 @@
 # Arquitetura
 
-O workspace contém quatro crates atuais. `epub-core` valida e interpreta o arquivo; `app-core` contém regras de leitura e temas; `storage` adapta SQLite; `app` compõe interface e adaptadores. A verificação de arquitetura impede dependências internas contrárias a esse grafo. As oito crates da especificação não foram criadas artificialmente.
+O workspace contém quatro crates atuais. `epub-core` valida e interpreta o arquivo; `app-core` valida o caso de uso de abertura; temas e preferências de leitura ainda ficam em `app`; `storage` adapta SQLite; `app` compõe interface e adaptadores. A verificação de arquitetura impede dependências internas contrárias a esse grafo. As oito crates da especificação não foram criadas artificialmente.
 
 A abertura progressiva entrega capítulos ao leitor em segundo plano. O viewport retido em `reader/surface` mede e desenha a região visível e sua margem de pré-carregamento; somas prefixadas localizam posições e o cache é limitado. A rolagem não grava SQLite nem reconstrói a aplicação a cada frame. Diagnósticos sintéticos não constituem uma promessa de FPS em qualquer computador.
 

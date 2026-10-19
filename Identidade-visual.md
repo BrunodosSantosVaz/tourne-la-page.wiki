@@ -1,6 +1,8 @@
+> Registro histórico da preparação de 18/10/2026. Pendências mencionadas abaixo refletem aquela data; estado atual em [[Design]] e [[Stack]]. Os ícones já foram exportados e integrados no código documentado.
+
 # Referência operacional da identidade visual
 
-Fonte original fornecida pelo dono em 18/10/2026: `assets/brand/reference/Tournepage Identidade Visual.original.html` (v1.0). Sua cópia atualizada para a marca autorizada é [Tourne la page Identidade Visual.dc.html](https://github.com/BrunodosSantosVaz/tourne-la-page/wiki/Identidade-visual) (v1.1). O original foi preservado byte a byte; SHA-256: `2443121469e4f138ba74066d4ba45fd46b9b8a20db97d558b2d184d47ec587bf`.
+Fonte original fornecida pelo dono em 18/10/2026: `assets/brand/reference/Tournepage Identidade Visual.original.html` (v1.0). Sua cópia atualizada para a marca autorizada é [Tourne la page Identidade Visual.dc.html](https://github.com/BrunodosSantosVaz/tourne-la-page/blob/aae35459046371a90029069cd8b940252709762e/assets/brand/reference/Tourne%20la%20page%20Identidade%20Visual.dc.html) (v1.1). O original foi preservado byte a byte; SHA-256: `2443121469e4f138ba74066d4ba45fd46b9b8a20db97d558b2d184d47ec587bf`.
 
 Na conferência de diff, o HTML original apresenta espaços numa linha vazia (380). Eles foram mantidos para preservar a fonte byte a byte; as instruções Markdown foram conferidas separadamente.
 

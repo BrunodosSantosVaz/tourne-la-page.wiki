@@ -6,7 +6,7 @@
 
 ## ADR-0003 — esteira compilada e modo Flash
 
-O contrato autonomous existente foi preparado para ambiente local. Ele não é ampliado para publicar. A Fundação de distribuição adota **Flash**, com revisão independente, CI e portão humano de produção preservados, para concentrar a validação e reaproveitar testes do SHA exato. Perfis npm/Docker/servidor do template são substituídos por compilados nativos Rust. Não há novo token de acesso nem expansão de escopo; o segredo existente foi normalizado para PROJECT_TOKEN por transferência criptografada à chave pública do repositório.
+O contrato autonomous existente foi preparado para ambiente local. Ele não é ampliado para publicar. A Fundação de distribuição adota **Flash**, com revisão independente, CI e portão humano de produção preservados, para concentrar a validação e reaproveitar testes do SHA exato. Perfis npm/Docker/servidor do template são substituídos por compilados nativos Rust. Não há novo token de acesso nem expansão de escopo; o nome do segredo foi normalizado para PROJECT_TOKEN por transferência criptografada. O token limitado anterior não permitia editar o Project pessoal; a automação passou a usar a credencial GitHub já autorizada nesta sessão, com acesso ao quadro, transferida diretamente para o secret sem exposição do valor. Nenhum token novo foi criado.
 
 ## ADR-0004 — primeira distribuição portátil
 

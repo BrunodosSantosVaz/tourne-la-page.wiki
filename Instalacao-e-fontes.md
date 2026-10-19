@@ -22,7 +22,7 @@ Os cenários de teste abaixo identificam comportamentos concretos e suas fontes.
 
 ## Alternativas e erros
 
-Ambiente inválido ou caminho inseguro interrompe a inicialização. Erros de banco são propagados; não substituir por uma biblioteca vazia silenciosamente. Um pacote não deve requerer caminho do computador de desenvolvimento.
+Ambiente inválido ou caminho inseguro interrompe a inicialização. O smoke headless propaga falha de abertura do banco. A inicialização gráfica atual ainda usa valores padrão em algumas falhas de leitura; a sinalização explícita dessas falhas é uma pendência conhecida, não uma garantia entregue. Um pacote não deve requerer caminho do computador de desenvolvimento.
 
 ## Permissões
 
