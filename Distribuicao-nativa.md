@@ -14,7 +14,7 @@ Utilizar a implementação da distribuição 0.x e o ambiente correto, com arqui
 
 ## Fluxo principal
 
-Compilar a plataforma, conferir glibc no Linux, criar bundle/ZIP/tar com licenças, assinar ad hoc no macOS, gerar manifesto, extrair o resultado e verificar hashes/permissões. Executar o launcher extraído com banco temporário e comparar versão do relatório.
+Compilar a plataforma, conferir glibc no Linux, criar bundle/ZIP/tar com licenças, assinar ad hoc no macOS, gerar manifesto, validar previamente todos os caminhos do ZIP (sem travessia nem links simbólicos), extrair o resultado e verificar hashes/permissões. Executar o launcher extraído com banco temporário e comparar versão do relatório.
 
 ## Validações
 

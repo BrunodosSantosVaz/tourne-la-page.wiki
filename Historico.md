@@ -13,3 +13,5 @@ O contrato autonomous existente foi preparado para ambiente local. Ele não é a
 Serão pacotes portáteis, um por plataforma/arquitetura, com licenças e manifesto. Linux registra atalho opcional; macOS é bundle app com assinatura ad hoc. MSI/DEB/RPM/DMG e certificados comerciais permanecem no backlog. Cada pacote é executado em smoke headless nativo, mas isso não substitui teste gráfico manual em cada sistema.
 
 Issues retrospectivas registram o que foi implementado antes da integração. Elas não inventam sessões anteriores de TDD, homologação da candidata ou rastreabilidade inexistente naquela época.
+
+A inspeção Bandit da CI apontou a extração ZIP como limite inseguro. A extração agora valida todos os membros antes de gravar; regressão cobre travessia, caminho absoluto, unidade Windows e barra invertida. O job antigo foi cancelado antes dos testes do produto para validar o SHA corrigido.
