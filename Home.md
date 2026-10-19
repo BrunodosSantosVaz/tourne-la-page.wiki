@@ -1,6 +1,6 @@
 # Tourne la page
 
-Versão do código documentado: **0.1.0**. Commit: `c123623239e6109feabcea6b654cdddb04659f96`. Esta identificação não declara a versão publicada.
+Versão do código documentado: **0.1.0**. Commit: `813eb754bfb14f54b0c7883d3ae36c081173ffe3`. Esta identificação não declara a versão publicada.
 
 Leitor EPUB desktop, local e sem conta, desenvolvido por Bruno dos Santos Vaz. O nome visível, a marca e os pacotes usam **Tourne la page**.
 
