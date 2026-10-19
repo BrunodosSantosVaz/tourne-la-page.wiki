@@ -19,3 +19,5 @@ A candidata inclui arquivos, hashes, SBOM e procedência. Publish valida os port
 ## Recuperação
 
 Em falha de escrita, preserve os arquivos e a janela de erro; não exclua o banco. Para voltar de versão, reinstale os bytes de uma release anterior e restaure um backup compatível dos dados se necessário. Não há downgrade automático de schema. Falta de assinatura comercial e testes gráficos nativos limitados devem aparecer nas notas da versão.
+
+Variáveis opcionais: TOURNEPAGE_ENV escolhe local, homologacao ou production; TOURNEPAGE_DATA_DIR só é aceito no modo local e permanece confinado ao checkout. Não são segredos e não precisam de arquivo .env. A flag --verify-install aceita um caminho de relatório JSON opcional para o smoke nativo, sem abrir a interface.

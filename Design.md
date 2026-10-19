@@ -9,3 +9,7 @@ No leitor, Índice e Início ficam fixos à esquerda. O grupo à direita contém
 Listas são ancoradas ao gatilho; cores usam quadrados, sem código. Largura e entrelinha usam sliders verticais. Imagem é um botão alternável com estados distintos. Destaques e comentários são um só recurso: seleção ao soltar o mouse, foco no comentário opcional e gravação automática. Post-its usam a cor da marcação, quebra de texto e exclusão no canto.
 
 As barras de rolagem compartilham geometria adaptativa: alça maior no começo, diminuindo durante o avanço. Não altera o tamanho lógico do documento nem substitui a rolagem contínua.
+
+## Social preview
+
+Imagem preparada em assets/brand/social-preview.png,1280×640, usando a marca vetorial existente. Upload em Settings→General→Social preview ainda pendente; não representa pacote ou aprovação de produto.
