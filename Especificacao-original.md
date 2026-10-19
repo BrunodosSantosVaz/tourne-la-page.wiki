@@ -950,7 +950,7 @@ O próximo modelo deve seguir o roteiro operacional, concluir a Fundação e ini
 
 ## 18. Referência de identidade visual recebida
 
-Em 18/10/2026, o dono adicionou [Tourne la page Identidade Visual.dc.html](<Tourne la page Identidade Visual.dc.html>), v1.0 · Out 2026. O arquivo original foi preservado. O [inventário operacional](.agents/tournepage/IDENTIDADE-VISUAL.md) organiza a leitura para F3 e para a implementação, com cores, tipografia, geometria, ícones, origem e pendências.
+Em 18/10/2026, o dono adicionou [Tourne la page Identidade Visual.dc.html](<Tourne la page Identidade Visual.dc.html>), v1.0 · Out 2026. O arquivo original foi preservado. O [inventário operacional](https://github.com/BrunodosSantosVaz/tourne-la-page/wiki/Identidade-visual) organiza a leitura para F3 e para a implementação, com cores, tipografia, geometria, ícones, origem e pendências.
 
 A referência detalha a marca `tournepage` em minúsculas, símbolo da página com dobra, Literata para a marca, Inter na interface, JetBrains Mono para código/dados, família Lucide, paletas, destaques OKLCH e aplicações de capa/leitura/seleção/desfazer. Ela complementa a seção 12. As fontes de identidade visual valem para as funcionalidades do sistema; a tipografia do livro segue as preferências específicas de leitura e o complemento do adendo 19.
 
