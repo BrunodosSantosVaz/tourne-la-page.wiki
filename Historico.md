@@ -37,13 +37,13 @@ O aplicativo usa Rust e Iced para a interface nativa, SQLite para dados locais e
 
 O nome visível do produto, os ícones e os ativos usam **Tourne la page**. As regras e arquivos da identidade visual estão em [[ADR-0002-marca]] e [[Identidade-visual]].
 
-### ADR-0003 · Esteira e modo Flash
+### ADR-0003 · Primeira distribuição portátil
 
-A validação usa o fluxo Flash, preservando checks de CI, revisão independente e a aprovação humana exigida para publicação em produção. O contrato local não amplia, por si só, a autorização para produção. Consulte [[Fundacao]] e [[Operacao]].
+A decisão definiu pacotes portáteis por sistema e arquitetura, com executável, licenças e manifesto de hashes. A publicação estável v0.1.0 concluiu esse marco. No Linux há um lançador `AppRun` e registro opcional do atalho; no macOS o aplicativo recebe assinatura ad hoc, sem notarização comercial. Veja [[Distribuicao-nativa]].
 
-### ADR-0004 · Distribuição portátil
+### Processo de desenvolvimento · modo Flash
 
-Os pacotes incluem executável, licenças e manifesto de hashes. A CI os extrai e verifica antes da entrega. No Linux há um lançador `AppRun` e registro opcional do atalho; no macOS o aplicativo recebe assinatura ad hoc, sem notarização comercial. Veja [[Distribuicao-nativa]].
+O fluxo Flash concentra a execução dos testes afetados depois das alterações, preservando os checks de CI, a revisão independente e a aprovação humana exigida para publicação em produção. O contrato local não amplia, por si só, a autorização para produção. Consulte [[Fundacao]] e [[Operacao]].
 
 ## 🔎 Correções que protegeram a primeira versão
 
