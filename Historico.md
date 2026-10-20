@@ -1,36 +1,62 @@
-# Histórico e decisões
+# 🕰️ Histórico e decisões
 
-18–19/10/2026: preparação a partir do Big Bang e identidade fornecida; implementação e várias rodadas locais com o dono. O nome mudou de Tournepage para Tourne la page. O pedido de colunas foi retirado, assim como impressão. Fonte da interface é distinta da fonte de leitura. Destaque e comentário passaram a ser um único recurso.
+Esta página registra marcos confirmados do Tourne la page. Mudanças do produto por versão ficam no [[Changelog]]; limitações atuais ficam em [[Limites-e-backlog]].
 
-19/10/2026: o dono aprovou o aplicativo local e autorizou homologação/produção e pacotes Windows, macOS e Linux, com main/develop atualizados pelo mesmo ciclo e suíte de produção executada uma vez. Isso não declara automaticamente candidata publicada, testes finais passados ou aprovação da interface GitHub.
+## Linha do tempo
 
-## ADR-0003 — esteira compilada e modo Flash
+| Data | Marco |
+|---|---|
+| **18–19/10/2026** | Definição da identidade, arquitetura desktop local e execução incremental. O produto passou a se chamar **Tourne la page**. |
+| **19/10/2026** | Conclusão da implementação da versão 0.1.0 e dos ajustes locais de biblioteca, leitura contínua, temas, fontes, marcações, comentários e controles responsivos. Colunas e impressão foram retiradas do escopo. |
+| **19/10/2026** | Correção do empacotamento multiplataforma. A CI preparou e verificou pacotes nativos para Linux, Windows e macOS, em x64 e ARM64. |
+| **20/10/2026** | A release estável **v0.1.0** foi publicada após aprovação humana do ambiente de produção. A promoção reutilizou os binários da candidata aprovada; não houve recompilação. |
 
-O contrato autonomous existente foi preparado para ambiente local. Ele não é ampliado para publicar. A Fundação de distribuição adota **Flash**, com revisão independente, CI e portão humano de produção preservados, para concentrar a validação e reaproveitar testes do SHA exato. Perfis npm/Docker/servidor do template são substituídos por compilados nativos Rust. Não há novo token de acesso nem expansão de escopo; o nome do segredo foi normalizado para PROJECT_TOKEN por transferência criptografada. O token limitado anterior não permitia editar o Project pessoal; a automação passou a usar a credencial GitHub já autorizada nesta sessão, com acesso ao quadro, transferida diretamente para o secret sem exposição do valor. Nenhum token novo foi criado.
+## 📦 Publicação estável v0.1.0
 
-## ADR-0004 — primeira distribuição portátil
+A execução [Publish #39246308585](https://github.com/BrunodosSantosVaz/tourne-la-page/actions/runs/39246308585) concluiu com sucesso em **20/10/2026**. A [release v0.1.0](https://github.com/BrunodosSantosVaz/tourne-la-page/releases/tag/v0.1.0) contém seis pacotes portáteis (Linux, Windows e macOS; x64 e ARM64), arquivos SHA-256 e uma SBOM CycloneDX.
 
-Serão pacotes portáteis, um por plataforma/arquitetura, com licenças e manifesto. Linux registra atalho opcional; macOS é bundle app com assinatura ad hoc. MSI/DEB/RPM/DMG e certificados comerciais permanecem no backlog. Cada pacote é executado em smoke headless nativo, mas isso não substitui teste gráfico manual em cada sistema.
+A tag da release aponta para `0f3d9584ddd8bc67e9075772344dee95e6e144cd`. A promoção manteve os artefatos já aprovados, sem recompilar ou alterar seus hashes. Os pacotes passaram pelas verificações automatizadas de extração, integridade e inicialização isolada. Isso não representa uma sessão gráfica manual em cada sistema operacional.
 
-Issues retrospectivas registram o que foi implementado antes da integração. Elas não inventam sessões anteriores de TDD, homologação da candidata ou rastreabilidade inexistente naquela época.
+## 🧭 Decisões de produto
 
-A inspeção Bandit da CI apontou a extração ZIP como limite inseguro. A extração agora valida todos os membros antes de gravar; regressão cobre travessia, caminho absoluto, unidade Windows e barra invertida. O job antigo foi cancelado antes dos testes do produto para validar o SHA corrigido.
+- **Desktop nativo:** Rust edição 2024, Iced, SQLite e renderização própria, sem webview.
+- **Dados locais:** biblioteca, progresso, preferências e anotações ficam no computador do usuário; os EPUBs originais são somente leitura.
+- **Três ambientes:** local, homologação e produção usam dados separados. O modo local compila incrementalmente e não exige gerar uma release.
+- **Leitor contínuo:** uma única rolagem pelo livro, índice lateral e barra de ferramentas responsiva.
+- **Aparência:** a fonte da interface é separada da fonte do livro. As opções sugeridas coexistem com as fontes instaladas no computador.
+- **Marcações:** selecionar um trecho cria o destaque; o comentário é opcional e fica associado à mesma anotação.
+- **Distribuição:** pacotes portáteis por plataforma e arquitetura; os instaladores e certificados comerciais permanecem no backlog.
 
-Os 17 registros retrospectivos tiveram PRs próprios45–52,54–59 e61–63, posse atual, revisão independente e CI documental. Isso consolida a história, sem registrar execução passada dos cenários. O PR #53 de atualização automática foi encerrado por alterar workflows gerados e falhar no verify; atualizações desses arquivos devem vir do framework. A revisão do produto e os pacotes continuam separados dessas aprovações documentais.
+## 🧱 Decisões arquiteturais
 
-A [CI 39212305905](https://github.com/BrunodosSantosVaz/tourne-la-page/actions/runs/39212305905) reprovou o commit `26ca482`: 65 testes do aplicativo passaram, um teste do Sobre falhou e dois cenários manuais permaneceram ignorados. Foi removido somente o X duplicado do conteúdo rolável, preservando o teste de posição original. A investigação das etapas não alcançadas corrigiu o caminho da fixture do ícone, a distinção entre Cargo.toml real e notices textuais nas licenças e a criação da pasta temporária no teste de reabertura SQLite.
+### ADR-0001 · Stack local
 
-No commit `470714cd46288c6817a5fedf3a57ea3abe1b67ba`, passaram localmente o teste afetado do Sobre, 19 testes de domínio, três de armazenamento e oito testes Python. A medição parcial do domínio/aplicação, com Rust 1.99.1 e cargo-llvm-cov 0.9.1, cobriu **587/610 linhas (96,23%)**. Escopo: app-core e epub-core; interface, adaptador SQL e código dos testes ficam fora dessa métrica, conforme contrato. Isso é diagnóstico parcial e não substitui a nova CI integral do commit corrigido nem os seis builds nativos.
+O aplicativo usa Rust e Iced para a interface nativa, SQLite para dados locais e componentes próprios para o leitor. A decisão e suas alternativas estão em [[ADR-0001-stack-local]] e [[Stack]].
 
-Na CI 39215489611, commit 4571d53b11ba3d31727a7cc8f53f1918d5ab4d08, passaram 88 testes Rust e 8 Python, com zero falhas e 2 diagnósticos manuais ignorados. O aceite reutilizou esse log e a cobertura de domínio/aplicação passou o mínimo de 80%, sem nova execução dos testes. Segurança, regras e CodeQL passaram. O gate agregado reprovou exclusivamente os seis links relativos do README original da dependência rsqlite-vfs, cujos arquivos pertencem ao repositório de origem. Sua cópia distribuída foi preservada byte a byte como README.md.txt, com explicação no inventário de licenças e URLs originais mantidos. Essa correção de empacotamento não muda código de execução nem testes; o verificador documental permanece ativo. O novo commit ainda depende de CI verde e revisão antes de integrar a develop. Compilados nativos e produção continuam pendentes nesta preparação.
+### ADR-0002 · Marca
 
-## Compatibilidade dos pacotes da primeira distribuição
+O nome visível do produto, os ícones e os ativos usam **Tourne la page**. As regras e arquivos da identidade visual estão em [[ADR-0002-marca]] e [[Identidade-visual]].
 
-A CI da release 31f8b00fc1650e40aaa8ea27e9047e9f4eb9def2 passou com 88 testes Rust e 8 Python, aceite, cobertura mínima de 80%, documentação e segurança. A tentativa 2 da candidata 39221120329 reutilizou esse resultado. Os dois Linux foram compilados e passaram extração, hashes, baseline glibc e SQLite isolado. No macOS ARM64, o aplicativo compilou, recebeu assinatura ad hoc e passou o smoke; o wrapper depois falhou por mapfile ausente no Bash 3.2. Os dois Windows compilaram e passaram pelos hashes, mas o subprocess não encontrou o executável relativo no smoke. Isso não comprova SQLite Windows; a candidata completa não foi publicada.
+### ADR-0003 · Esteira e modo Flash
 
-A correção #64, fonte c123623239e6109feabcea6b654cdddb04659f96, prepara GNU Bash/coreutils estáveis na CI macOS e lança o executável extraído por caminho absoluto em todos os sistemas. As verificações de banco, versão, hashes e isolamento permanecem obrigatórias. Três regressões foram escritas antes das respectivas implementações e passaram no diagnóstico local após as correções. Nenhum código do leitor, dependência de execução ou arquivo gerado foi alterado. A nova CI e os seis pacotes corrigidos ainda estão pendentes nesta proposta.
+A validação usa o fluxo Flash, preservando checks de CI, revisão independente e a aprovação humana exigida para publicação em produção. O contrato local não amplia, por si só, a autorização para produção. Consulte [[Fundacao]] e [[Operacao]].
 
-A inspeção Opengrep do PR #65 no SHA 17bd304 rejeitou duas chamadas com nome de executável dinâmico. O ajuste 813eb754bfb14f54b0c7883d3ae36c081173ffe3 usa comandos fixos para as versões GNU e passa o launcher absoluto pelo parâmetro executable, após permitir somente os três caminhos regulares previstos dentro do pacote. Uma regressão adicional recusa caminhos externos ou inesperados antes de executar o processo. Os quatro testes Python diretamente afetados passaram; a regra Opengrep 1.30.0, do mesmo commit fixado pela esteira, passou localmente nos dois arquivos. Isso não substitui a CI integral nem os novos builds nativos, ainda pendentes.
+### ADR-0004 · Distribuição portátil
 
+Os pacotes incluem executável, licenças e manifesto de hashes. A CI os extrai e verifica antes da entrega. No Linux há um lançador `AppRun` e registro opcional do atalho; no macOS o aplicativo recebe assinatura ad hoc, sem notarização comercial. Veja [[Distribuicao-nativa]].
 
-20/10/2026: após a aprovação humana do ambiente `production`, a execução [Publish #39246308585](https://github.com/BrunodosSantosVaz/tourne-la-page/actions/runs/39246308585) concluiu com sucesso. A tag `v0.1.0` e a release estável foram publicadas a partir da candidata aprovada, sem recompilar; seis pacotes nativos, seus checksums e a SBOM CycloneDX estão anexados. Isso comprova publicação dos artefatos, não testes gráficos manuais em Windows ou macOS.
+## 🔎 Correções que protegeram a primeira versão
+
+Durante a preparação da release, foram corrigidos dois problemas de empacotamento: o uso de utilitários GNU ausentes no Bash padrão dos runners macOS e a resolução do executável no smoke test Windows. O PR [#65](https://github.com/BrunodosSantosVaz/tourne-la-page/pull/65) integrou essas correções à candidata.
+
+Também foram incluídos limites para referências repetidas do spine EPUB, extração segura de arquivos ZIP e persistência de anotações ao trocar de livro ou fechar a janela. A descrição funcional e os cenários estão em [[Importacao-EPUB]], [[Destaques-e-comentarios]] e [[Rastreabilidade]].
+
+## 📚 Histórico de implementação
+
+As issues retrospectivas **#11–#27** organizaram o histórico e a documentação dos recursos já implementados. Os PRs de documentação foram revisados e integrados à `develop`; eles registram a consolidação documental feita durante a entrega, sem afirmar que testes retrospectivos foram escritos antes das implementações originais.
+
+As propostas e PRs de distribuição estão registrados em [#43](https://github.com/BrunodosSantosVaz/tourne-la-page/pull/43), [#65](https://github.com/BrunodosSantosVaz/tourne-la-page/pull/65) e [#66](https://github.com/BrunodosSantosVaz/tourne-la-page/pull/66). Consulte também a [lista completa de PRs](https://github.com/BrunodosSantosVaz/tourne-la-page/pulls?q=is%3Apr).
+
+---
+
+[📜 Changelog](Changelog) · [🗺️ Limites conhecidos](Limites-e-backlog) · [🏠 Início](Home)
